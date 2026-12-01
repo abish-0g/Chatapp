@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Folio</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1a18;--p1:#232220;--p2:#2c2a27;--ln:#38352f;--tx:#e6dfcf;--mu:#8f887a;--ac:#9a9d6b;--me:#3a3d2a;font-family:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);height:100dvh;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac)}
+h1,h2,h3,.nm{font-family:Newsreader,Georgia,serif;font-weight:600}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--p2);flex:none}
+.hide{display:none!important}.mu{color:var(--mu);font-size:.8rem}
+#login,#setup{height:100%;display:grid;place-content:center;text-align:center;gap:14px;padding:24px}
+#login h1{font-size:3.4rem;font-style:italic}.btn{background:var(--ac);color:#1b1a18;padding:10px 18px;border-radius:8px;font-weight:500}
+.btn.g{background:var(--p2);color:var(--tx)}
+#app{display:grid;grid-template-columns:340px 1fr;height:100%}
+#side{background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.hd h2{flex:1;font-size:1.2rem}.ib{padding:6px 9px;border-radius:8px;color:var(--mu)}.ib:hover{background:var(--p2);color:var(--tx)}
+.sr{margin:10px 14px;background:var(--p2);border-radius:8px;padding:9px 12px;width:calc(100% - 28px)}
+#list{overflow:auto;flex:1}.row{display:flex;gap:11px;padding:10px 14px;align-items:center;cursor:pointer;transition:background .15s}
+.row:hover,.row.on{background:var(--p2)}.row.on{box-shadow:inset 3px 0 var(--ac)}.row>div{flex:1;min-width:0}
+.row .nm{display:flex;justify-content:space-between}.row .pv{color:var(--mu);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd{background:var(--ac);color:#1b1a18;border-radius:10px;padding:0 7px;font-size:.75rem;margin-left:6px}
+.lbl{padding:8px 14px;color:var(--mu);font-size:.8rem}
+#main{display:flex;flex-direction:column;min-height:0;min-width:0}
+#empty{margin:auto;text-align:center;color:var(--mu)}#empty h2{font-size:2rem;font-style:italic;color:var(--tx)}
+#ch{display:flex;flex-direction:column;flex:1;min-height:0}
+#pin{padding:7px 16px;background:var(--p1);border-bottom:1px solid var(--ln);font-size:.85rem;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:min(520px,80%);background:var(--p2);padding:7px 11px;border-radius:12px 12px 12px 3px;align-self:flex-start;cursor:pointer;word-wrap:break-word}
+.m.me{align-self:flex-end;background:var(--me);border-radius:12px 12px 3px 12px}
+.m small{display:block;color:var(--mu);font-size:.7rem;text-align:right}.m .who{color:var(--ac);font-size:.78rem}
+.m .rp{border-left:2px solid var(--ac);padding-left:7px;margin-bottom:4px;font-size:.8rem;color:var(--mu)}
+.m img,.m video{max-width:100%;border-radius:8px;display:block;margin:3px 0}.m a{color:var(--ac)}
+.m.sel{outline:1px solid var(--ac)}.ac{display:none;gap:2px;flex-wrap:wrap;margin-top:5px}.sel .ac{display:flex}
+.ac b,.rx b{font-weight:400;background:var(--p1);padding:2px 7px;border-radius:10px;font-size:.78rem;cursor:pointer}
+.rx{display:flex;gap:4px;margin-top:3px}.rx b.on{outline:1px solid var(--ac)}
+#bar{padding:6px 16px;background:var(--p1);font-size:.85rem;display:flex;justify-content:space-between}
+#cmp{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--ln);align-items:center}
+#txt{flex:1;background:var(--p2);border-radius:20px;padding:10px 15px}
+#ov{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:9}
+#md{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:20px;width:min(420px,92vw);max-height:86dvh;overflow:auto;display:grid;gap:10px}
+#md input,#md textarea{background:var(--p2);padding:9px 12px;border-radius:8px;width:100%}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.gal img,.gal video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+#back{display:none}
+@media(max-width:760px){#app{grid-template-columns:1fr}#main{display:none}#app.chat #side{display:none}#app.chat #main{display:flex}#back{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="setup" class="hide"><h1>Folio needs Firebase</h1><p class="mu">Paste your web config into <code>firebase-config.js</code>, then reload.<br>See README.md for the five setup steps.</p></div>
+<div id="login" class="hide"><h1>Folio</h1><p class="mu">Conversations, bound and kept.</p><button class="btn" id="go">Continue with Google</button><p id="lerr" class="mu"></p></div>
+<div id="app" class="hide">
+ <aside id="side">
+  <div class="hd"><img class="av" id="meav" style="width:36px;height:36px;cursor:pointer" alt="Profile"><h2>Folio</h2>
+   <button class="ib" id="saved" title="Saved messages">🔖</button><button class="ib" id="newg" title="New group">＋</button><button class="ib" id="arch" title="Archive">🗃</button></div>
+  <input class="sr" id="q" placeholder="Search chats or @username" autocomplete="off">
+  <div id="list"></div>
+ </aside>
+ <section id="main">
+  <div id="empty"><h2>Open a volume</h2><p>Pick a chat or search a username to begin.</p></div>
+  <div id="ch" class="hide">
+   <div class="hd"><button class="ib" id="back">←</button><img class="av" id="cav" style="width:38px;height:38px"><div style="flex:1;cursor:pointer" id="chead"><div class="nm" id="cn"></div><div class="mu" id="cs"></div></div>
+    <input id="cq" class="sr" style="width:150px;margin:0" placeholder="Search"></div>
+   <div id="pin" class="hide"></div><div id="msgs"></div>
+   <div id="bar" class="hide"><span id="bt"></span><button class="ib" id="bx">✕</button></div>
+   <div id="cmp"><label class="ib">📎<input type="file" id="file" hidden></label><input id="txt" placeholder="Write a message…" autocomplete="off"><button class="btn" id="snd">Send</button></div>
+  </div>
+ </section>
+</div>
+<div id="ov" class="hide"><div id="md"></div></div>
+<script type="module" src="app.js"></script>
+</body></html>
